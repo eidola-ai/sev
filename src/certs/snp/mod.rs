@@ -31,7 +31,7 @@ pub use chain::Chain;
 use std::io::Result;
 
 #[cfg(any(feature = "openssl", feature = "crypto_nossl"))]
-use std::io::{Error, ErrorKind};
+use std::io::Error;
 
 #[cfg(feature = "openssl")]
 #[allow(dead_code)]

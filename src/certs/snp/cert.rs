@@ -91,8 +91,7 @@ impl Verifiable for (&Certificate, &Certificate) {
 
         match signed {
             true => Ok(()),
-            false => Err(Error::new(
-                ErrorKind::Other,
+            false => Err(Error::other(
                 "Signer certificate does not sign signee certificate",
             )),
         }
