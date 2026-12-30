@@ -178,8 +178,7 @@ impl Verifiable for (&Certificate, &LegacyAttestationReport) {
         let signed = sig.verify(&base_digest, pub_key)?;
         match signed {
             true => Ok(()),
-            false => Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
+            false => Err(std::io::Error::other(
                 "PEK does not sign the attestation report",
             )),
         }

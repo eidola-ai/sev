@@ -1239,7 +1239,7 @@ mod tests {
 
     #[test]
     fn test_firmware_error_complete() {
-        let io_err = std::io::Error::new(std::io::ErrorKind::Other, "test");
+        let io_err = std::io::Error::other("test");
         let variants = vec![
             FirmwareError::IoError(io_err),
             FirmwareError::KnownSevError(SevError::InvalidPlatformState),
@@ -1281,7 +1281,7 @@ mod tests {
         assert!(matches!(fw_err, FirmwareError::UnknownSevError(_)));
 
         // Test From<io::Error>
-        let io_err = std::io::Error::new(std::io::ErrorKind::Other, "test");
+        let io_err = std::io::Error::other("test");
         let fw_err = FirmwareError::from(io_err);
         assert!(matches!(fw_err, FirmwareError::IoError(_)));
     }
@@ -1290,7 +1290,7 @@ mod tests {
     fn test_user_api_error_complete() {
         let variants = vec![
             FirmwareError::UnknownSevError(0).into(),
-            std::io::Error::new(std::io::ErrorKind::Other, "test").into(),
+            std::io::Error::other("test").into(),
             CertError::UnknownError.into(),
             VmmError::Unknown.into(),
             uuid::Uuid::try_from("").unwrap_err().into(),
@@ -1414,7 +1414,7 @@ mod tests {
 
         let variants = vec![
             ArrayError::VectorError("test".into()).into(),
-            std::io::Error::new(std::io::ErrorKind::Other, "test").into(),
+            std::io::Error::other("test").into(),
             slice_err.unwrap_err().into(),
             IdBlockError::SevCurveError(),
             IdBlockError::SevEcsdsaSigError("test".into()),
@@ -1442,7 +1442,7 @@ mod tests {
         let variants = vec![
             slice_err.unwrap_err().into(),
             uuid_err.into(),
-            std::io::Error::new(std::io::ErrorKind::Other, "test").into(),
+            std::io::Error::other("test").into(),
             hex::FromHexError::OddLength.into(),
             GCTXError::UnknownError.into(),
             OVMFError::UnknownError.into(),
@@ -1492,7 +1492,7 @@ mod tests {
         assert!(std::error::Error::source(&cert_err).is_none());
 
         // Test SessionError
-        let io_err = std::io::Error::new(std::io::ErrorKind::Other, "test");
+        let io_err = std::io::Error::other("test");
         let variants = vec![
             SessionError::RandError(ErrorCode::HardwareFailure),
             SessionError::IOError(io_err),
@@ -1509,7 +1509,7 @@ mod tests {
         }
 
         // Test conversions
-        let from_io = SessionError::from(std::io::Error::new(std::io::ErrorKind::Other, "test"));
+        let from_io = SessionError::from(std::io::Error::other("test"));
         assert!(matches!(from_io, SessionError::IOError(_)));
 
         let from_code = SessionError::from(ErrorCode::HardwareFailure);

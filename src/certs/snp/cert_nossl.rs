@@ -104,7 +104,7 @@ impl Certificate {
 }
 
 fn io_error_other<S: Into<String>>(error: S) -> io::Error {
-    io::Error::new(ErrorKind::Other, error.into())
+    io::Error::other(error.into())
 }
 
 impl From<x509_cert::Certificate> for Certificate {
